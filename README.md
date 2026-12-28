@@ -31,7 +31,7 @@ You need Python 3.9 or newer. There is nothing else to install.
 
    Add `--sets english,european,asian` to run every language. If it stops halfway, run it again and it carries on.
 
-3. Your score appears at the end, and the transcripts are saved in `my-results/`. To put your model on the board, follow [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Your score appears at the end, and the transcripts are saved in `my-results/`. To put your model on the board, follow [CONTRIBUTING.md](CONTRIBUTING.md). It also explains how results are verified and how mistakes get corrected.
 
 ## What is in it
 
@@ -59,7 +59,7 @@ You need Python 3.9 or newer. There is nothing else to install.
 - All the whispering comes from one person with an Irish accent.
 - The earnings-call clips join several passages from the same call.
 - A few sentences appear in more than one category, for example once clean and once with noise.
-- The clips are public, so a model may have seen some of them in training.
+- The clips are public, so a model may have seen some of them in training. NVIDIA lists LibriSpeech and AMI among the training data for Parakeet v3, which Parakeet Ultra is built on. Our clips come from the test parts of both. Without any clips from those two collections, Ultra still leads the English set clearly: 14.2%, against 16.7% for Whisper Large v3 Turbo, on 58 clips.
 - Meeting transcripts were typed by people, and people miss words when several others talk at once. We left out two older clips because speech was missing from their transcripts.
 
 ## Sources and licenses

@@ -9,6 +9,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # A pull request that adds results may not also change the clips, the scoring or these checks.
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          if grep -q '^results/' <<< "$changed" && grep -vE '^(results/|LEADERBOARD\.md$)' <<< "$changed"; then
+            echo "::error::Send results on their own. Move the files listed above to a separate pull request."
+            exit 1
+          fi
       - run: python3 bench.py check
       - run: python3 -m unittest discover tests

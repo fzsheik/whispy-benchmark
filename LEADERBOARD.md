@@ -78,3 +78,14 @@ Error rate, lower is better, with the 95% range beside it. **Verified** means th
 | Korean | 14 | 16.2% | 18.9% | Qwen3-ASR 1.7B |
 | Vietnamese | 10 | 14.1% | 9.0% | Too close to call |
 | Indonesian | 6 | 8.5% | 8.3% | Too few clips |
+
+## About these results
+
+What each submitter told us. "Training overlap" lists training data from the same collections as our clips.
+
+| Model | Submitted by | Connection to the maker | Training overlap |
+|---|---|---|---|
+| Parakeet TDT 0.6B v3 | Whispy | None | The model card lists LibriSpeech, AMI and European Parliament speech. Our LibriSpeech and AMI clips come from the test parts of those collections. |
+| Parakeet Ultra | Whispy | None. Whispy Desktop offers this model. | Built from Parakeet TDT 0.6B v3, so the same overlap. The model card does not list the data added after that. |
+| Qwen3-ASR 1.7B | Whispy | None. Whispy Desktop offers this model. | Unknown. The model card does not list its training data. |
+| Whisper Large v3 Turbo | Whispy | None. Whispy Desktop offers this model. | Unknown. OpenAI does not list its training data. |

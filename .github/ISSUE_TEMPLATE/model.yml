@@ -1,0 +1,20 @@
+name: Ask for a model
+description: Suggest a model you would like someone to test
+title: "Model: "
+labels: [new model]
+body:
+  - type: input
+    id: link
+    attributes: {label: "Link to the model", description: "It must be free to download and run on your own computer."}
+    validations: {required: true}
+  - type: input
+    id: runtime
+    attributes: {label: "Software that runs it", placeholder: "whisper.cpp 1.8"}
+  - type: textarea
+    id: why
+    attributes: {label: "What would you like to know about it?"}
+    validations: {required: true}
+  - type: input
+    id: affiliation
+    attributes: {label: "Your connection to the maker", placeholder: "None"}
+    validations: {required: true}

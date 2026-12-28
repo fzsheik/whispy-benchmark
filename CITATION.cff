@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this benchmark, please cite it.
+type: dataset
+title: The Whispy Benchmark
+version: "1.0"
+date-released: "2026-12-28"
+authors:
+  - name: Whispy
+    website: https://usewhispy.com
+url: https://usewhispy.com/benchmarks
+repository-code: https://github.com/fzsheik/whispy-benchmark
+abstract: An open benchmark of speech-to-text models that run on your own computer, on noisy, accented, whispered, distant and multilingual speech.
+keywords:
+  - speech recognition
+  - benchmark
+  - word error rate

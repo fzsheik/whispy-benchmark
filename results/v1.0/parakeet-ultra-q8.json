@@ -10,7 +10,12 @@
   "license": "CC BY 4.0",
   "link": "https://huggingface.co/moondream/parakeet-ultra",
   "precision": "8-bit",
-  "notes": "No language hint."
+  "notes": "No language hint.",
+  "weights": "https://huggingface.co/handy-computer/parakeet-ultra-gguf/resolve/a1539be1b849ea7463b88343e5277b373d0c4ea9/parakeet-ultra-Q8_0.gguf",
+  "sha256": "007a59761e9258779f189df396b50d12b83bb5b79e66df4b955c230d2f2a0a59",
+  "command": "python3 examples/run_gguf.py parakeet-ultra-Q8_0.gguf {audio}",
+  "training": "Built from Parakeet TDT 0.6B v3, so the same overlap. The model card does not list the data added after that.",
+  "affiliation": "None. Whispy Desktop offers this model."
  },
  "transcripts": {
   "european_fr_01": "Avec le déclin de la connaissance du grec, l'Occident s'est retrouvé coupé de ses racines philosophiques et scientifiques grecques. Vous n'avez pas forcément besoin d'un yacht dans les archipels mais sur les lacs. La plupart des petites îles sont des nations indépendantes ou associées à la France et sont connues pour être des stations balnéaires de luxe. Les batteurs d'ordre moyen, Sarin Tendulkar et Rahul Dravid, ont obtenu de bons résultats et ont accompli un centurier ensemble.",

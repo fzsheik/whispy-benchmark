@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add a model
+    url: https://github.com/fzsheik/whispy-benchmark/blob/main/CONTRIBUTING.md#add-a-model
+    about: Ran a model yourself? Send its transcripts in a pull request.

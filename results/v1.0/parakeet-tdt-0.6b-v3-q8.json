@@ -10,7 +10,12 @@
   "license": "CC BY 4.0",
   "link": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
   "precision": "8-bit",
-  "notes": "No language hint."
+  "notes": "No language hint.",
+  "weights": "https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/resolve/d8d8c32cb2017c57e5307767343e97870f8a7f53/parakeet-tdt-0.6b-v3-Q8_0.gguf",
+  "sha256": "5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7",
+  "command": "python3 examples/run_gguf.py parakeet-tdt-0.6b-v3-Q8_0.gguf {audio}",
+  "training": "The model card lists LibriSpeech, AMI and European Parliament speech. Our LibriSpeech and AMI clips come from the test parts of those collections.",
+  "affiliation": "None"
  },
  "transcripts": {
   "european_fr_01": "Avec le déclin de la connaissance du grec, l'Occident s'est retrouvé coupé de ses racines philosophiques et scientifiques grecques. Vous n'avez pas forcément besoin d'un yacht dans les archipels et sur les lacs. La plupart des petites îles sont des nations indépendantes ou associées à la France et sont connues pour être des stations balnéaires de luxe. Les batteurs d'ordre moyen, Sarin Tendulkar et Raoul Dravid, ont obtenu de bons résultats et ont accompli un centurier ensemble.",

@@ -10,7 +10,12 @@
   "license": "Apache 2.0",
   "link": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
   "precision": "8-bit",
-  "notes": "No language hint."
+  "notes": "No language hint.",
+  "weights": "https://huggingface.co/handy-computer/Qwen3-ASR-1.7B-gguf/resolve/0e0a596e3959c3f3f2ab7d443a5b6f0f4a4bba6f/Qwen3-ASR-1.7B-Q8_0.gguf",
+  "sha256": "9a0d81792dfea2d5f278b8a63deb3ea6e02139ce42c2301f32ea19c4f77526b7",
+  "command": "python3 examples/run_gguf.py Qwen3-ASR-1.7B-Q8_0.gguf {audio}",
+  "training": "Unknown. The model card does not list its training data.",
+  "affiliation": "None. Whispy Desktop offers this model."
  },
  "transcripts": {
   "clean_01": "The English forwarded to the French baskets of flowers, of which they had made a plentiful provision to greet the arrival of the young princess. The French, in return, invited the English to a supper, which was to be given the next day.",

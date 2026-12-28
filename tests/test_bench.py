@@ -60,6 +60,14 @@ class Submissions(unittest.TestCase):
         self.rejects(lambda r: r['about'].update(model='A | **99** |\n'), 'plain text')
         self.rejects(lambda r: r['about'].update(link='javascript:alert(1)'), 'https address')
         self.rejects(lambda r: r['about'].pop('computer'), 'missing computer')
+        self.rejects(lambda r: r['about'].pop('training'), 'missing training')
+        self.rejects(lambda r: r['about'].update(sha256='abc'), 'checksum')
+        self.rejects(lambda r: r['about'].update(command='my-tool'), '{audio}')
+
+    def test_scoring_your_own_run_needs_no_disclosures(self):
+        for field in bench.TO_SUBMIT:
+            self.result['about'].pop(field)
+        self.assertEqual(bench.problems(self.result), [])
 
 
 class Running(unittest.TestCase):
@@ -73,9 +81,12 @@ class Running(unittest.TestCase):
                 (folder / f'{clip["id"]}.wav').write_text(saved[clip['id']], encoding='utf-8')
                 clip['sha256'] = bench.sha256(folder / f'{clip["id"]}.wav')
             args = Namespace(command=f'"{sys.executable}" -c "import sys; sys.stdout.reconfigure(encoding=\'utf-8\'); print(open(sys.argv[1], encoding=\'utf-8\').read())" {{audio}}',
-                             id='replay', model='Replay', maker='Test', runtime='Python', computer=None, submitted_by='test', sets='english', out=str(folder / 'replay.json'))
+                             id='replay', model='Replay', maker='Test', runtime='Python', computer=None, submitted_by='test', model_file=folder / f'{chosen[0]["id"]}.wav', sets='english', out=str(folder / 'replay.json'))
             with mock.patch.object(bench, 'AUDIO', folder), mock.patch.object(bench, 'clips', lambda name=None: chosen), redirect_stdout(StringIO()):
                 bench.cmd_run(args)
+                about = bench.load(args.out)['about']
+                self.assertEqual(about['sha256'], chosen[0]['sha256'])
+                self.assertNotIn(str(Path.home()), about['command'])
                 (folder / f'{chosen[0]["id"]}.wav').write_text('changed')
                 (folder / 'replay.json').unlink()
                 with self.assertRaises(SystemExit):

@@ -18,8 +18,11 @@ FILLER = re.compile(r'u+m+|u+h+|u+h+m+|h+m+|m+|m+h+m+|e+r+m*|a+h+|uh-?huh|huh')
 SAME = {'ok': 'okay', "'kay": 'okay', 'kay': 'okay', 'mr': 'mister', 'mrs': 'missus', 'dr': 'doctor'}
 SIMPLIFIED = str.maketrans(json.loads((ROOT / 'data' / 'traditional-to-simplified.json').read_text(encoding='utf-8')))
 SETS = {'english': 'English', 'european': 'European languages', 'asian': 'Asian languages'}
-FIELDS = {'id', 'model', 'maker', 'license', 'link', 'runtime', 'precision', 'computer', 'date', 'submitted_by', 'notes'}
+FIELDS = {'id', 'model', 'maker', 'license', 'link', 'runtime', 'precision', 'computer', 'date', 'submitted_by', 'notes',
+          'weights', 'sha256', 'command', 'training', 'affiliation'}
 REQUIRED = {'id', 'model', 'maker', 'runtime', 'computer', 'date', 'submitted_by'}
+# Also needed to join the leaderboard, so anyone can repeat the run and judge it fairly.
+TO_SUBMIT = {'weights', 'sha256', 'command', 'training', 'affiliation'}
 MIN_CLIPS = 10  # fewer than this is too few to name a leader
 
 
@@ -61,19 +64,22 @@ def clips(name=None):
 
 
 def problems(result, filename=''):
-    """Everything wrong with a result file. An empty list means it can be scored."""
+    """Everything wrong with a result file. An empty list means it can be scored, or published when a file name is given."""
     if not isinstance(result, dict) or set(result) != {'about', 'transcripts'}:
         return ['the file needs exactly two parts: "about" and "transcripts". Scores are always calculated here']
     about, transcripts, found = result['about'], result['transcripts'], []
     if not isinstance(about, dict) or not isinstance(transcripts, dict):
         return ['"about" and "transcripts" must both be objects']
-    found += [f'"about" is missing {field}' for field in sorted(REQUIRED) if not about.get(field)]
+    found += [f'"about" is missing {field}' for field in sorted(REQUIRED | (TO_SUBMIT if filename else set())) if not about.get(field)]
     found += [f'"about" has an unknown field: {field}' for field in sorted(set(about) - FIELDS)]
-    # These values are printed in a Markdown table, so they stay on one line and carry no markup.
-    found += [f'"{key}" must be plain text of 200 characters or fewer' for key, value in about.items()
-              if not isinstance(value, str) or len(value) > 200 or re.search(r'[\n\r|<>\[\]`]', value)]
-    if about.get('link') and not re.fullmatch(r'https://[^\s()]+', str(about['link'])):
-        found.append('"link" must be an https address')
+    # These values are printed in a Markdown table, so they stay on one line and carry no markup. The command is not printed.
+    found += [f'"{key}" must be plain text of 300 characters or fewer' for key, value in about.items() if key != 'command'
+              and (not isinstance(value, str) or len(value) > 300 or re.search(r'[\n\r|<>\[\]`]', value))]
+    if 'command' in about and (not isinstance(about['command'], str) or '{audio}' not in about['command']):
+        found.append('"command" must be the command you ran, with {audio} where the file name went')
+    found += [f'"{key}" must be an https address' for key in ('link', 'weights') if about.get(key) and not re.fullmatch(r'https://[^\s()]+', str(about[key]))]
+    if about.get('sha256') and not re.fullmatch(r'[0-9a-f]{64}', str(about['sha256'])):
+        found.append('"sha256" must be the 64-character SHA-256 checksum of the model file')
     if not re.fullmatch(r'[a-z0-9][a-z0-9.-]*', str(about.get('id', ''))):
         found.append('"id" may use lowercase letters, numbers, dots and hyphens')
     if filename and Path(filename).stem != about.get('id'):
@@ -158,11 +164,19 @@ def board():
             verdict = names[lead] if lead else 'Too few clips' if len(ids) < MIN_CLIPS else 'Too close to call'
             lines.append(f'| {group} | {len(ids)} | ' + ' | '.join(f'{part[m][0]:.1f}%' for m in order) + f' | {verdict} |')
         lines.append('')
+    lines += ['## About these results', '', 'What each submitter told us. "Training overlap" lists training data from the same collections as our clips.', '',
+              '| Model | Submitted by | Connection to the maker | Training overlap |', '|---|---|---|---|']
+    lines += [f'| {a["model"]} | {a["submitted_by"]} | {a["affiliation"]} | {a["training"]} |' for a in (result['about'] for result in results.values())]
+    lines.append('')
     return '\n'.join(lines)
 
 
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with open(path, 'rb') as file:
+        while block := file.read(1 << 20):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def cmd_fetch(args):
@@ -184,7 +198,10 @@ def cmd_run(args):
     result = load(out) if out.exists() else {'about': {}, 'transcripts': {}}
     result['about'] = {'id': args.id, 'model': args.model, 'maker': args.maker, 'runtime': args.runtime,
                        'computer': args.computer or f'{platform.system()} {platform.machine()}',
-                       'date': datetime.date.today().isoformat(), 'submitted_by': args.submitted_by}
+                       'date': datetime.date.today().isoformat(), 'submitted_by': args.submitted_by,
+                       'command': args.command.replace(str(Path.home()), '~')}
+    if args.model_file:
+        result['about']['sha256'] = sha256(args.model_file)
     chosen = [c for name in args.sets.split(',') for c in clips(name)]
     if not chosen:
         sys.exit(f'Choose sets from: {", ".join(SETS)}')
@@ -253,6 +270,7 @@ def main():
                        ('runtime', 'software that runs it, such as whisper.cpp 1.8'), ('submitted-by', 'your GitHub name')]:
         run.add_argument(f'--{flag}', required=True, help=text)
     run.add_argument('--computer', help='such as MacBook Air M2, 16 GB')
+    run.add_argument('--model-file', help='the model file, so its checksum can be saved with the result')
     run.add_argument('--sets', default='english', help='english, european, asian, or several with commas')
     run.add_argument('--out', help='defaults to my-results/ID.json')
     run.set_defaults(run=cmd_run)

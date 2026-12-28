@@ -1,0 +1,17 @@
+name: Report a mistake
+description: An answer key, score or result looks wrong
+title: "Mistake: "
+labels: [correction]
+body:
+  - type: input
+    id: id
+    attributes: {label: "Clip or model id", placeholder: "noise_18"}
+    validations: {required: true}
+  - type: textarea
+    id: wrong
+    attributes: {label: "What is wrong, and what should it be?", description: "For an answer key, include the time in the clip."}
+    validations: {required: true}
+  - type: input
+    id: affiliation
+    attributes: {label: "Your connection to any model on the board", placeholder: "None"}
+    validations: {required: true}
