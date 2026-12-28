@@ -1,0 +1,5 @@
+audio/
+my-results/
+audio-pack-*.zip
+__pycache__/
+.DS_Store
