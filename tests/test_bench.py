@@ -16,6 +16,12 @@ class Scoring(unittest.TestCase):
         self.assertEqual(bench.tokens("Don't STOP, now!", 'en'), ["don't", 'stop', 'now'])
         self.assertEqual(bench.tokens('你好，世界', 'zh'), ['你', '好', '世', '界'])
 
+    def test_style_differences_are_not_mistakes(self):
+        self.assertEqual(bench.tokens('Ummm, OK Mr. Smith, uh-huh, er', 'en'), ['okay', 'mister', 'smith'])
+        self.assertEqual(bench.tokens('error mum a her', 'en'), ['error', 'mum', 'a', 'her'])
+        self.assertEqual(bench.tokens('um', 'de'), ['um'])  # a real German word
+        self.assertEqual(bench.tokens('滅火', 'yue'), bench.tokens('灭火', 'yue'))
+
     def test_counts_wrong_missed_and_added_words(self):
         self.assertEqual(bench.distance('a b c'.split(), 'a x c'.split()), 1)
         self.assertEqual(bench.distance('a b c'.split(), 'a c'.split()), 1)

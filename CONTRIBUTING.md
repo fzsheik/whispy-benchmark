@@ -22,7 +22,7 @@ Good and bad results are both welcome. A model that does badly on whispers is us
 
 ## Suggest a clip
 
-We need noisy speech, accents, phone calls, whispers and distant microphones most. Open an issue with:
+We need people whispering, phone calls, and people talking in real noisy places most. Open an issue with:
 
 - a link to the recording and its license. It must allow anyone to share it, including for commercial use
 - the exact words spoken, or a link to a checked transcript

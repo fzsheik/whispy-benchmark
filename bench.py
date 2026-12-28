@@ -14,6 +14,9 @@ VERIFIED = ROOT / 'data' / 'verified.json'
 BOARD = ROOT / 'LEADERBOARD.md'
 AUDIO = ROOT / 'audio'
 BY_CHARACTER = {'zh', 'yue', 'ja'}
+FILLER = re.compile(r'u+m+|u+h+|u+h+m+|h+m+|m+|m+h+m+|e+r+m*|a+h+|uh-?huh|huh')
+SAME = {'ok': 'okay', "'kay": 'okay', 'kay': 'okay', 'mr': 'mister', 'mrs': 'missus', 'dr': 'doctor'}
+SIMPLIFIED = str.maketrans(json.loads((ROOT / 'data' / 'traditional-to-simplified.json').read_text(encoding='utf-8')))
 SETS = {'english': 'English', 'european': 'European languages', 'asian': 'Asian languages'}
 FIELDS = {'id', 'model', 'maker', 'license', 'link', 'runtime', 'precision', 'computer', 'date', 'submitted_by', 'notes'}
 REQUIRED = {'id', 'model', 'maker', 'runtime', 'computer', 'date', 'submitted_by'}
@@ -21,8 +24,16 @@ MIN_CLIPS = 10  # fewer than this is too few to name a leader
 
 
 def tokens(text, language):
-    """Lowercase, punctuation to spaces, apostrophes kept. Characters for Mandarin, Cantonese and Japanese, words for the rest."""
-    words = ''.join(c if c.isalnum() or c == "'" else ' ' for c in text.lower()).split()
+    """Turns text into the words, or characters for Chinese and Japanese, that get compared.
+
+    Differences in style are removed from the answer key and the transcript alike, so no model is
+    marked down for writing "um", for spelling out "mister", or for using Simplified characters.
+    """
+    if language in ('zh', 'yue'):
+        text = text.translate(SIMPLIFIED)
+    words = ''.join(c if c.isalnum() or c == "'" else ' ' for c in text.lower().replace('\u2019', "'")).split()
+    if language == 'en':
+        words = [SAME.get(word, word) for word in words if not FILLER.fullmatch(word)]
     return list(''.join(words)) if language in BY_CHARACTER else words
 
 

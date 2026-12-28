@@ -1,7 +1,6 @@
 {
  "verified": [
-  "parakeet-tdt-0.6b-v2",
-  "parakeet-tdt-0.6b-v3",
+  "parakeet-tdt-0.6b-v3-q8",
   "parakeet-ultra-q8",
   "qwen3-asr-1.7b-q8",
   "whisper-large-v3-turbo-q8"

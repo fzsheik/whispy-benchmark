@@ -6,27 +6,28 @@ Error rate, lower is better, with the 95% range beside it. **Verified** means th
 
 ## English
 
-56 clips, 46.6 minutes. The top models are too close to call.
+180 clips, 118.0 minutes. Clear leader: Parakeet Ultra.
 
 | | Model | Error rate | 95% range | Runs on | Status |
 |---|---|---|---|---|---|
-| 1 | [Whisper Large v3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo) | **17.1%** | 12.9 to 22.2 | Whispy Desktop engine (transcribe.cpp) | Verified |
-| 2 | [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) | **19.7%** | 13.7 to 26.7 | Whispy Desktop engine (transcribe.cpp) | Verified |
-| 3 | [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | **21.8%** | 16.0 to 27.9 | Whispy Desktop engine (transcribe.cpp) | Verified |
-| 4 | [Parakeet TDT 0.6B v2](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) | **21.9%** | 15.8 to 28.8 | Whispy Desktop engine (ONNX Runtime) | Verified |
+| 1 | [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) | **12.0%** | 10.4 to 13.7 | transcribe.cpp 0.6.0 | Verified |
+| 2 | [Qwen3-ASR 1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | **14.2%** | 12.2 to 16.1 | transcribe.cpp 0.6.0 | Verified |
+| 3 | [Whisper Large v3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo) | **14.8%** | 12.9 to 16.8 | transcribe.cpp 0.6.0 | Verified |
+| 4 | [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | **15.1%** | 12.9 to 17.5 | transcribe.cpp 0.6.0 | Verified |
 
-| Category | Clips | Whisper Large v3 Turbo | Parakeet Ultra | Parakeet TDT 0.6B v3 | Parakeet TDT 0.6B v2 | Clear leader |
+| Category | Clips | Parakeet Ultra | Qwen3-ASR 1.7B | Whisper Large v3 Turbo | Parakeet TDT 0.6B v3 | Clear leader |
 |---|---|---|---|---|---|---|
-| Studio read speech | 8 | 1.6% | 2.0% | 2.9% | 2.0% | Too few clips |
-| Typical read speech | 8 | 3.7% | 1.6% | 2.8% | 2.8% | Too few clips |
-| Earnings calls | 5 | 16.9% | 19.0% | 27.1% | 22.6% | Too few clips |
-| Long silences | 4 | 5.7% | 2.5% | 2.5% | 2.5% | Too few clips |
-| Far-field meetings | 12 | 31.2% | 37.9% | 35.7% | 40.0% | Too close to call |
-| Quiet and whispered | 3 | 3.7% | 6.9% | 4.3% | 7.4% | Too few clips |
-| Accented conversation | 7 | 9.7% | 10.0% | 11.5% | 11.3% | Too few clips |
-| Arranged conversation | 4 | 0.0% | 0.0% | 0.3% | 0.3% | Too few clips |
-| Noisy speech | 2 | 23.2% | 15.9% | 36.2% | 33.3% | Too few clips |
-| Loud, clipped speech | 3 | 3.3% | 1.6% | 2.4% | 4.9% | Too few clips |
+| Studio read speech | 12 | 1.7% | 1.1% | 1.1% | 1.7% | Too close to call |
+| Typical read speech | 12 | 3.0% | 3.5% | 4.9% | 3.8% | Too close to call |
+| Noisy speech | 38 | 5.6% | 5.1% | 7.3% | 8.5% | Too close to call |
+| Accented conversation | 24 | 12.2% | 13.5% | 15.6% | 12.4% | Too close to call |
+| Whispered speech | 12 | 3.0% | 2.5% | 2.3% | 5.6% | Too close to call |
+| Quiet speech | 12 | 3.7% | 3.7% | 4.1% | 3.1% | Too close to call |
+| Far-field meetings | 30 | 19.0% | 22.6% | 23.9% | 21.4% | Parakeet Ultra |
+| Earnings calls | 12 | 13.7% | 18.6% | 15.8% | 21.6% | Too close to call |
+| Long silences | 12 | 2.2% | 2.0% | 5.5% | 11.4% | Too close to call |
+| Loud, clipped speech | 12 | 2.9% | 2.7% | 2.7% | 2.0% | Too close to call |
+| Arranged conversation | 4 | 0.3% | 0.0% | 0.0% | 14.5% | Too few clips |
 
 ## European languages
 
@@ -34,35 +35,36 @@ Error rate, lower is better, with the 95% range beside it. **Verified** means th
 
 | | Model | Error rate | 95% range | Runs on | Status |
 |---|---|---|---|---|---|
-| 1 | [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) | **11.0%** | 9.2 to 12.8 | Whispy Desktop engine (transcribe.cpp) | Verified |
-| 2 | [Whisper Large v3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo) | **11.3%** | 9.4 to 13.3 | Whispy Desktop engine (transcribe.cpp) | Verified |
+| 1 | [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) | **10.2%** | 8.6 to 11.9 | transcribe.cpp 0.6.0 | Verified |
+| 2 | [Whisper Large v3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo) | **10.7%** | 8.9 to 12.6 | transcribe.cpp 0.6.0 | Verified |
+| 3 | [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | **14.4%** | 12.1 to 16.8 | transcribe.cpp 0.6.0 | Verified |
 
-| Language | Clips | Parakeet Ultra | Whisper Large v3 Turbo | Clear leader |
-|---|---|---|---|---|
-| French | 6 | 8.7% | 10.2% | Too few clips |
-| German | 6 | 6.5% | 6.5% | Too few clips |
-| Spanish | 6 | 2.6% | 3.2% | Too few clips |
-| Italian | 5 | 2.2% | 2.2% | Too few clips |
-| Portuguese | 5 | 4.0% | 4.4% | Too few clips |
-| Russian | 5 | 7.0% | 5.5% | Too few clips |
-| Polish | 5 | 5.5% | 4.0% | Too few clips |
-| Dutch | 5 | 6.0% | 6.1% | Too few clips |
-| Ukrainian | 4 | 8.7% | 17.4% | Too few clips |
-| Swedish | 4 | 12.1% | 10.7% | Too few clips |
-| Czech | 4 | 6.0% | 12.0% | Too few clips |
-| Romanian | 4 | 14.4% | 14.8% | Too few clips |
-| Hungarian | 4 | 15.1% | 15.8% | Too few clips |
-| Greek | 4 | 30.2% | 12.1% | Too few clips |
-| Bulgarian | 4 | 10.5% | 12.0% | Too few clips |
-| Danish | 4 | 18.7% | 12.8% | Too few clips |
-| Finnish | 4 | 9.6% | 5.5% | Too few clips |
-| Croatian | 3 | 17.4% | 25.3% | Too few clips |
-| Slovak | 3 | 6.0% | 9.0% | Too few clips |
-| Slovenian | 3 | 23.5% | 23.5% | Too few clips |
-| Estonian | 3 | 16.0% | 22.1% | Too few clips |
-| Latvian | 3 | 21.7% | 22.0% | Too few clips |
-| Lithuanian | 3 | 29.0% | 44.4% | Too few clips |
-| English | 3 | 5.7% | 6.0% | Too few clips |
+| Language | Clips | Parakeet Ultra | Whisper Large v3 Turbo | Parakeet TDT 0.6B v3 | Clear leader |
+|---|---|---|---|---|---|
+| French | 6 | 4.8% | 6.8% | 9.3% | Too few clips |
+| German | 6 | 6.9% | 6.7% | 8.9% | Too few clips |
+| Spanish | 6 | 2.8% | 3.0% | 3.5% | Too few clips |
+| Italian | 5 | 2.5% | 2.2% | 3.0% | Too few clips |
+| Portuguese | 5 | 4.6% | 3.6% | 5.0% | Too few clips |
+| Russian | 5 | 7.0% | 5.2% | 7.3% | Too few clips |
+| Polish | 5 | 5.5% | 4.3% | 6.9% | Too few clips |
+| Dutch | 5 | 5.4% | 6.0% | 7.4% | Too few clips |
+| Ukrainian | 4 | 6.7% | 9.1% | 6.4% | Too few clips |
+| Swedish | 4 | 12.4% | 12.8% | 17.0% | Too few clips |
+| Czech | 4 | 5.7% | 11.0% | 8.4% | Too few clips |
+| Romanian | 4 | 14.4% | 14.8% | 20.1% | Too few clips |
+| Hungarian | 4 | 14.8% | 16.1% | 15.8% | Too few clips |
+| Greek | 4 | 30.2% | 15.5% | 32.9% | Too few clips |
+| Bulgarian | 4 | 10.5% | 12.0% | 12.4% | Too few clips |
+| Danish | 4 | 18.3% | 14.7% | 24.2% | Too few clips |
+| Finnish | 4 | 9.6% | 4.8% | 9.9% | Too few clips |
+| Croatian | 3 | 11.5% | 20.1% | 28.6% | Too few clips |
+| Slovak | 3 | 5.3% | 9.0% | 10.2% | Too few clips |
+| Slovenian | 3 | 23.5% | 23.5% | 25.7% | Too few clips |
+| Estonian | 3 | 16.0% | 22.1% | 17.2% | Too few clips |
+| Latvian | 3 | 21.4% | 21.4% | 39.3% | Too few clips |
+| Lithuanian | 3 | 22.2% | 42.5% | 35.7% | Too few clips |
+| English | 3 | 5.1% | 5.3% | 20.2% | Too few clips |
 
 ## Asian languages
 
@@ -70,9 +72,9 @@ Error rate, lower is better, with the 95% range beside it. **Verified** means th
 
 | Language | Clips | Qwen3-ASR 1.7B | Whisper Large v3 Turbo | Clear leader |
 |---|---|---|---|---|
-| Mandarin | 20 | 10.4% | 17.0% | Qwen3-ASR 1.7B |
-| Cantonese | 20 | 10.6% | 39.0% | Qwen3-ASR 1.7B |
-| Japanese | 14 | 4.8% | 5.7% | Too close to call |
-| Korean | 14 | 16.2% | 18.8% | Qwen3-ASR 1.7B |
-| Vietnamese | 10 | 13.3% | 12.5% | Too close to call |
-| Indonesian | 6 | 7.7% | 6.8% | Too few clips |
+| Mandarin | 20 | 11.3% | 11.3% | Too close to call |
+| Cantonese | 20 | 7.5% | 10.4% | Qwen3-ASR 1.7B |
+| Japanese | 14 | 4.9% | 4.1% | Too close to call |
+| Korean | 14 | 16.2% | 18.9% | Qwen3-ASR 1.7B |
+| Vietnamese | 10 | 14.1% | 9.0% | Too close to call |
+| Indonesian | 6 | 8.5% | 8.3% | Too few clips |
